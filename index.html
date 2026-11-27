@@ -1,48 +1,146 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missão no Sistema Solar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container-jogo" id="containerJogo">
+    <!-- Cabeçalho com placar, vidas e controles de tema/tela -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>Missão no Sistema Solar</h1>
+        <span class="subtitulo" id="textoRodada">Rodada 1 de 10</span>
       </div>
-    </div>
 
-    <script src="game.js"></script>
-  </body>
+      <div class="status-grupo">
+        <div class="badge" aria-label="Vidas restantes">
+          <span class="rotulo">Vidas:</span>
+          <span id="valorVidas" class="valor-vidas">❤️❤️❤️</span>
+        </div>
+        <div class="badge" aria-label="Pontuação atual">
+          <span class="rotulo">Pontos:</span>
+          <span id="valorPontos">0</span>
+        </div>
+        <button id="botaoTema" class="btn-icone" type="button" aria-label="Alternar tema claro ou escuro" title="Mudar tema">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- Painel da pergunta/desafio atual -->
+    <section class="painel-desafio" aria-live="polite">
+      <div class="etiqueta-missao" id="etiquetaAcao">DESVIO + PLANETA CERTO</div>
+      <p class="texto-pergunta" id="textoPergunta">Prepare-se para decolar pelo Sistema Solar!</p>
+    </section>
+
+    <!-- Área principal da corrida espacial (3 pistas) -->
+    <main class="area-pista" id="areaPista">
+      <!-- Fundo de estrelas decorativas -->
+      <div class="estrelas-fundo" aria-hidden="true"></div>
+
+      <!-- Linhas divisórias das 3 pistas -->
+      <div class="grade-pistas">
+        <div class="pista" data-pista="0">
+          <span class="numero-pista">1</span>
+        </div>
+        <div class="pista" data-pista="1">
+          <span class="numero-pista">2</span>
+        </div>
+        <div class="pista" data-pista="2">
+          <span class="numero-pista">3</span>
+        </div>
+      </div>
+
+      <!-- Barreira com os 3 portais/obstáculos que descem na tela -->
+      <div class="linha-obstaculos" id="linhaObstaculos">
+        <div class="portal" id="portal0">
+          <span class="tipo-obstaculo" id="tipo0">PORTAL</span>
+          <strong class="nome-planeta" id="planeta0">Mercúrio</strong>
+        </div>
+        <div class="portal" id="portal1">
+          <span class="tipo-obstaculo" id="tipo1">PORTAL</span>
+          <strong class="nome-planeta" id="planeta1">Vênus</strong>
+        </div>
+        <div class="portal" id="portal2">
+          <span class="tipo-obstaculo" id="tipo2">PORTAL</span>
+          <strong class="nome-planeta" id="planeta2">Terra</strong>
+        </div>
+      </div>
+
+      <!-- Astronauta / Nave do jogador -->
+      <div class="jogador" id="jogador" data-pista="1" data-estado="correndo" aria-label="Astronauta na pista do meio">
+        <div class="corpo-astronauta">
+          <span class="emoji-astronauta" id="emojiJogador">🧑‍🚀</span>
+          <span class="estado-texto" id="textoEstadoJogador">CORRENDO</span>
+        </div>
+      </div>
+
+      <!-- Mensagem rápida de acerto ou erro -->
+      <div class="aviso-feedback oculto" id="avisoFeedback" role="alert">
+        <strong id="tituloFeedback">Acertou!</strong>
+        <p id="explicacaoFeedback">Explicação científica aqui.</p>
+      </div>
+
+      <!-- Tela inicial sobreposta -->
+      <div class="tela-sobreposta" id="telaInicio">
+        <div class="cartao-modal">
+          <h2>Pronto para a corrida?</h2>
+          <p>
+            Mova o astronauta entre as <strong>3 pistas</strong> para escolher o planeta certo!
+            Fique atento aos obstáculos:
+          </p>
+          <ul class="lista-regras">
+            <li>⬅️ ➡️ <strong>Esquerda / Direita:</strong> troca de pista.</li>
+            <li>⬆️ <strong>Pular:</strong> passa por cima de barreiras baixas.</li>
+            <li>⬇️ <strong>Agachar:</strong> desliza por baixo de lasers altos.</li>
+          </ul>
+          <p class="dica-teclado">No computador use as <strong>setas do teclado</strong> ou os botões abaixo.</p>
+          <button id="botaoIniciar" class="btn-principal" type="button">Iniciar Missão</button>
+        </div>
+      </div>
+
+      <!-- Tela final com placar local e classificação -->
+      <div class="tela-sobreposta oculto" id="telaFim">
+        <div class="cartao-modal">
+          <h2 id="tituloFim">Fim da Missão!</h2>
+          <p class="resumo-final" id="resumoFinal">Você fez 0 pontos em 0 segundos.</p>
+          <div class="patente-box">
+            <span>Patente conquistada:</span>
+            <strong id="patenteJogador">Cadete Espacial</strong>
+          </div>
+
+          <div class="placar-local">
+            <h3>Melhores Pilotos (Local)</h3>
+            <ol id="listaRecordes" class="lista-recordes"></ol>
+          </div>
+
+          <button id="botaoReiniciar" class="btn-principal" type="button">Jogar Novamente</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controles grandes para celular e mouse (mínimo 44px) -->
+    <footer class="controles-touch" aria-label="Controles do astronauta">
+      <button id="btnEsquerda" class="btn-controle" type="button" aria-label="Mover para esquerda">
+        ⬅️ Esquerda
+      </button>
+      <div class="controles-verticais">
+        <button id="btnPular" class="btn-controle" type="button" aria-label="Pular obstáculo">
+          ⬆️ Pular
+        </button>
+        <button id="btnAgachar" class="btn-controle" type="button" aria-label="Agachar sob laser">
+          ⬇️ Agachar
+        </button>
+      </div>
+      <button id="btnDireita" class="btn-controle" type="button" aria-label="Mover para direita">
+        Direita ➡️
+      </button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
 </html>

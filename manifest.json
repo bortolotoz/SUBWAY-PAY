@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "missao-no-sistema-solar",
+  "title": "Missão no Sistema Solar",
+  "author": "Aquiles Miguel de Almeida Bortoloto",
+  "authorClass": "9B",
+  "discipline": "Ciências",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["ciências", "sistema solar", "planetas", "astronomia", "corrida"],
+  "description": "Corra por três pistas espaciais, pule barreiras e agache sob lasers para atravessar os portais dos planetas certos do Sistema Solar.",
+  "instructions": "Use as setas do teclado (ou os botões na tela) para trocar entre as 3 pistas, pular barreiras baixas e agachar sob lasers altos enquanto responde aos desafios sobre os planetas.",
+  "duration": "2 a 4 minutos",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }

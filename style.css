@@ -1,259 +1,517 @@
+/* Variáveis de tema escuro (padrão espacial) */
 :root {
-  --bg: #f1f5f9;
-  --panel: #ffffff;
-  --panel-2: #f8fafc;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --brand: #2563eb;
-  --brand-ink: #ffffff;
-  --accent: #f59e0b;
-  --correct: #16a34a;
-  --shadow: 0 10px 30px rgb(15 23 42 / 0.08);
+  --bg-pagina: #070b19;
+  --bg-painel: #111833;
+  --bg-pista: #0d1326;
+  --borda-pista: #263566;
+  --texto-principal: #f1f5ff;
+  --texto-secundario: #a8b6e0;
+  --destaque: #38bdf8;
+  --destaque-hover: #0ea5e9;
+  --acerto: #22c55e;
+  --erro: #ef4444;
+  --aviso: #f59e0b;
+  --portal-bg: #1e2952;
+  --sombra: 0 10px 25px rgba(0, 0, 0, 0.45);
 }
 
-[data-theme="dark"] {
-  --bg: #0b1120;
-  --panel: #111827;
-  --panel-2: #0f172a;
-  --ink: #f8fafc;
-  --muted: #94a3b8;
-  --line: #1f2937;
-  --brand: #3b82f6;
-  --brand-ink: #ffffff;
-  --accent: #fbbf24;
-  --correct: #22c55e;
-  --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+/* Tema claro quando ativado pelo botão ou pelo portal */
+body.tema-claro {
+  --bg-pagina: #e8eefc;
+  --bg-painel: #ffffff;
+  --bg-pista: #dbe6fd;
+  --borda-pista: #94a9d8;
+  --texto-principal: #0f172a;
+  --texto-secundario: #334155;
+  --destaque: #0284c7;
+  --destaque-hover: #0369a1;
+  --acerto: #16a34a;
+  --erro: #dc2626;
+  --aviso: #d97706;
+  --portal-bg: #f8fafc;
+  --sombra: 0 10px 25px rgba(15, 23, 42, 0.12);
 }
 
 * {
   box-sizing: border-box;
-}
-
-html,
-body {
   margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-.app {
-  width: min(760px, 100%);
-  margin: 0 auto;
-  padding: clamp(14px, 3vw, 26px);
-}
-
-.top {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-pagina);
+  color: var(--texto-principal);
+  min-height: 100vh;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.container-jogo {
+  width: 100%;
+  max-width: 720px;
+  background-color: var(--bg-painel);
+  border: 2px solid var(--borda-pista);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  margin-bottom: 14px;
 }
 
-.kicker {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--brand);
+/* Cabeçalho */
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
-h1 {
-  margin: 4px 0 0;
-  font-size: clamp(22px, 4.6vw, 30px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+.titulo-area h1 {
+  font-size: 1.25rem;
+  line-height: 1.2;
 }
 
-.subtitle {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 12px;
+.subtitulo {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
   font-weight: 600;
 }
 
-.btn {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--ink);
+.status-grupo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  background-color: var(--bg-pista);
+  border: 1px solid var(--borda-pista);
+  padding: 6px 10px;
   border-radius: 10px;
-  padding: 9px 13px;
-  font-size: 13px;
+  font-size: 0.95rem;
   font-weight: 700;
-  font-family: inherit;
+}
+
+.rotulo {
+  color: var(--texto-secundario);
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.btn-icone {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--borda-pista);
+  background-color: var(--bg-pista);
+  color: var(--texto-principal);
+  font-size: 1.2rem;
   cursor: pointer;
 }
 
-.btn:hover {
-  border-color: var(--brand);
+/* Painel do desafio */
+.painel-desafio {
+  background-color: var(--bg-pista);
+  border: 2px solid var(--destaque);
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: center;
 }
 
-.btn-primary {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: var(--brand-ink);
-}
-
-.btn.full {
-  width: 100%;
-  margin-top: 16px;
-}
-
-.hud {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.pill {
-  display: inline-flex;
-  gap: 4px;
-  align-items: center;
+.etiqueta-missao {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background-color: var(--destaque);
+  color: #04101f;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 6px 11px;
-  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.texto-pergunta {
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
 }
 
-.pill strong {
-  color: var(--ink);
-}
-
-.board {
+/* Área da pista de corrida */
+.area-pista {
   position: relative;
-  height: min(58vh, 420px);
-  min-height: 300px;
+  width: 100%;
+  height: 360px;
+  background-color: var(--bg-pista);
+  border: 2px solid var(--borda-pista);
+  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--panel);
-  box-shadow: var(--shadow);
+  user-select: none;
 }
 
-.start-hint {
+.estrelas-fundo {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 70% 20%, rgba(56, 189, 248, 0.8), transparent),
+    radial-gradient(2px 2px at 45% 75%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 85% 60%, rgba(250, 204, 21, 0.7), transparent);
+  background-size: 180px 180px;
+  animation: moverEstrelas 3s linear infinite;
+  pointer-events: none;
 }
 
-.target {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  border: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #ffffff 0 18%, var(--accent) 19% 40%, #ffffff 41% 52%, var(--brand) 53% 100%);
-  box-shadow: 0 6px 16px rgb(37 99 235 / 0.35);
-  cursor: pointer;
-  animation: pop 0.18s ease;
+body.tema-claro .estrelas-fundo {
+  opacity: 0.25;
 }
 
-.target:active {
-  transform: scale(0.94);
-}
-
-@keyframes pop {
+@keyframes moverEstrelas {
   from {
-    transform: scale(0.6);
-    opacity: 0;
+    background-position: 0 0;
   }
   to {
-    transform: scale(1);
-    opacity: 1;
+    background-position: 0 180px;
   }
 }
 
-.bottom {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-}
-
-code {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 1px 5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
-}
-
-.overlay {
-  position: fixed;
+.grade-pistas {
+  position: absolute;
   inset: 0;
-  z-index: 50;
   display: grid;
-  place-items: center;
-  padding: 18px;
-  background: rgb(2 6 23 / 0.55);
-  backdrop-filter: blur(6px);
+  grid-template-columns: repeat(3, 1fr);
 }
 
-.overlay[hidden] {
-  display: none;
+.pista {
+  border-right: 2px dashed var(--borda-pista);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 8px;
 }
 
-.modal {
-  width: min(360px, 100%);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 26px;
+.pista:last-child {
+  border-right: none;
+}
+
+.numero-pista {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+  opacity: 0.6;
+}
+
+/* Linha dos 3 portais/obstáculos */
+.linha-obstaculos {
+  position: absolute;
+  top: -110px;
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 8px;
+  z-index: 2;
+}
+
+.portal {
+  background-color: var(--portal-bg);
+  border: 3px solid var(--destaque);
+  border-radius: 12px;
+  padding: 8px 4px;
   text-align: center;
-  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 76px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.modal-icon {
-  font-size: 40px;
+/* Estilos visuais para obstáculo de pular ou agachar */
+.portal.tipo-pular {
+  border-color: var(--aviso);
+  border-bottom-width: 8px;
 }
 
-.modal h2 {
-  margin: 8px 0 0;
-  font-size: 22px;
+.portal.tipo-agachar {
+  border-color: var(--erro);
+  border-top-width: 8px;
 }
 
-.modal p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
+.tipo-obstaculo {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  background-color: rgba(56, 189, 248, 0.2);
+  color: var(--destaque);
 }
 
-@media (min-width: 700px) {
-  html.is-fullscreen .app,
-  html.is-standalone .app {
-    width: min(1000px, 100%);
-  }
-
-  html.is-fullscreen .board,
-  html.is-standalone .board {
-    height: min(68vh, 560px);
-  }
+.portal.tipo-pular .tipo-obstaculo {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: var(--aviso);
 }
 
+.portal.tipo-agachar .tipo-obstaculo {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: var(--erro);
+}
+
+.nome-planeta {
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+/* Astronauta */
+.jogador {
+  position: absolute;
+  bottom: 24px;
+  width: 33.333%;
+  left: 33.333%;
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+  transition: left 0.14s ease-out, transform 0.14s ease-out;
+}
+
+.jogador[data-pista="0"] {
+  left: 0%;
+}
+
+.jogador[data-pista="1"] {
+  left: 33.333%;
+}
+
+.jogador[data-pista="2"] {
+  left: 66.666%;
+}
+
+.corpo-astronauta {
+  background-color: var(--destaque);
+  color: #04101f;
+  border-radius: 16px;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.emoji-astronauta {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.estado-texto {
+  font-size: 0.65rem;
+  font-weight: 900;
+  margin-top: 2px;
+}
+
+/* Estados de pulo e agachamento */
+.jogador[data-estado="pulando"] .corpo-astronauta {
+  transform: translateY(-24px) scale(1.12);
+  background-color: var(--aviso);
+}
+
+.jogador[data-estado="agachado"] .corpo-astronauta {
+  transform: translateY(10px) scaleY(0.72);
+  background-color: var(--acerto);
+}
+
+/* Aviso rápido de feedback */
+.aviso-feedback {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 520px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: var(--bg-painel);
+  border: 2px solid var(--acerto);
+  text-align: center;
+  z-index: 5;
+  box-shadow: var(--sombra);
+}
+
+.aviso-feedback.erro {
+  border-color: var(--erro);
+}
+
+.aviso-feedback strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.aviso-feedback p {
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+}
+
+/* Telas sobrepostas (Início e Fim) */
+.tela-sobreposta {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(7, 11, 25, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+body.tema-claro .tela-sobreposta {
+  background-color: rgba(232, 238, 252, 0.92);
+}
+
+.cartao-modal {
+  background-color: var(--bg-painel);
+  border: 2px solid var(--destaque);
+  border-radius: 16px;
+  padding: 18px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lista-regras {
+  list-style: none;
+  text-align: left;
+  background-color: var(--bg-pista);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dica-teclado {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+.patente-box {
+  background-color: var(--bg-pista);
+  border: 1px solid var(--destaque);
+  padding: 8px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.patente-box strong {
+  color: var(--destaque);
+  font-size: 1.1rem;
+}
+
+.placar-local {
+  text-align: left;
+  background-color: var(--bg-pista);
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.placar-local h3 {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--texto-secundario);
+}
+
+.lista-recordes {
+  padding-left: 20px;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btn-principal {
+  min-height: 48px;
+  padding: 10px 18px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--destaque);
+  color: #04101f;
+  cursor: pointer;
+}
+
+.btn-principal:hover {
+  background-color: var(--destaque-hover);
+}
+
+/* Controles touch / botões inferiores (mínimo 44px) */
+.controles-touch {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.controles-verticais {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-controle {
+  min-height: 48px;
+  min-width: 44px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 2px solid var(--borda-pista);
+  background-color: var(--bg-pista);
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-controle:active {
+  transform: scale(0.97);
+  border-color: var(--destaque);
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Respeita a preferência do usuário por menos animação */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+  .estrelas-fundo {
+    animation: none;
+  }
+
+  .jogador,
+  .corpo-astronauta,
+  body {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .area-pista {
+    height: 320px;
+  }
+
+  .nome-planeta {
+    font-size: 0.85rem;
   }
 }
